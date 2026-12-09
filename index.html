@@ -8,6 +8,7 @@
 <style>
 :root{
   --green:#163a6b;
+  --blue-bright:#2563eb;
   --dark:#0d2342;
   --light:#e8eff8;
   --ink:#1e2c3d;
@@ -15,86 +16,104 @@
   --line:#d3dde8;
   --paper:#fff;
   --accent:#e9ad35;
+  --warm:#d97706;
+  --teal:#0d9488;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;color:var(--ink);background:#f3f6f9}
-a{color:var(--green);text-underline-offset:3px}
+body{margin:0;font:16px/1.68 system-ui,-apple-system,sans-serif;color:var(--ink);background:#f1f5fa}
+a{color:var(--blue-bright);font-weight:500;text-underline-offset:3px}
+a:hover{color:var(--dark)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{width:min(1080px,92%);margin:auto}
 
 /* Barra institucional e Hero */
 .institution{background:var(--dark);color:white;padding:12px 0;font-size:.85rem;letter-spacing:.04em}
-.hero{background:linear-gradient(135deg,var(--dark) 0%,var(--green) 100%);color:white;padding:52px 0 46px}
+.hero{background:linear-gradient(135deg,#091930 0%,#163a6b 55%,#1e56a0 100%);color:white;padding:54px 0 48px;border-bottom:4px solid var(--accent)}
 .hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:10px 0 14px}
-.hero p{max-width:760px;margin-bottom:0;text-align:justify;color:#eef4fc}
-.tag{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#ffd479}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero p{max-width:760px;margin-bottom:0;text-align:justify;color:#eef4fc;font-size:1.03rem}
+.tag{display:inline-block;background:rgba(233,173,53,.16);border:1px solid rgba(233,173,53,.45);padding:3px 10px;border-radius:999px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#ffd984}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-weight:650;font-size:.95rem;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
-.btn-primary{background:var(--accent);color:var(--dark);box-shadow:0 3px 10px rgba(0,0,0,.18)}
-.btn-primary:hover{background:#f2bc4b;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--dark);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.btn-primary:hover{background:#f4c152;color:var(--dark);transform:translateY(-1px)}
 .btn-secondary{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.35)}
-.btn-secondary:hover{background:rgba(255,255,255,.22)}
+.btn-secondary:hover{background:rgba(255,255,255,.22);color:white}
 
 /* Menu fixo */
-.nav{background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(13,35,66,.05)}
+.nav{background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(13,35,66,.06)}
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:13px 0;margin:0}
-nav a{font-weight:650;text-decoration:none;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .15s,color .15s}
-nav a:hover{color:var(--dark);border-bottom-color:var(--green)}
+nav a{color:var(--green);font-weight:650;text-decoration:none;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .15s,color .15s}
+nav a:hover{color:var(--blue-bright);border-bottom-color:var(--accent)}
 
-/* Estrutura principal */
-main{padding:28px 0 48px}
+/* Estrutura principal e Tipografia com mais vida */
+main{padding:30px 0 52px}
 main p,main li{text-align:justify}
-section{background:var(--paper);padding:clamp(20px,4vw,36px);margin:0 0 22px;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px rgba(13,35,66,.02)}
-h2{font-size:1.6rem;line-height:1.25;color:var(--dark);margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--light)}
-h3{color:var(--green);margin:24px 0 8px}
-h4{margin:20px 0 8px;color:var(--dark)}
+main li{margin-bottom:6px}
+main li::marker{color:var(--blue-bright);font-weight:700}
+main strong{color:var(--dark)}
+section{background:var(--paper);padding:clamp(22px,4vw,38px);margin:0 0 24px;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px rgba(13,35,66,.03)}
+h2{font-size:1.65rem;line-height:1.25;color:var(--dark);margin:0 0 20px;padding-bottom:12px;position:relative;border-bottom:2px solid var(--light)}
+h2::after{content:"";position:absolute;left:0;bottom:-2px;width:72px;height:3px;background:linear-gradient(90deg,var(--blue-bright),var(--accent));border-radius:2px}
+h3{color:var(--green);margin:26px 0 10px;font-size:1.22rem;display:flex;align-items:center;gap:8px}
+h3::before{content:"";display:inline-block;width:5px;height:18px;background:var(--accent);border-radius:3px;flex-shrink:0}
+h4{margin:20px 0 8px;color:var(--dark);font-size:1.04rem}
 p{margin:6px 0 14px}
 .hint{color:var(--muted);font-style:italic}
 
-/* Faixa de destaques no topo */
-.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
-.highlight-card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:10px;padding:16px 18px;box-shadow:0 2px 6px rgba(13,35,66,.03)}
-.highlight-card .metric{font-size:1.9rem;font-weight:800;color:var(--green);line-height:1.1;margin-bottom:4px}
-.highlight-card span{font-size:.9rem;color:var(--muted);font-weight:500}
+/* Caixas de destaque para textos importantes */
+.callout{background:linear-gradient(to right,#f0f6ff,#f8fbff);border:1px solid #d4e3f8;border-left:4px solid var(--blue-bright);border-radius:8px;padding:14px 18px;margin:12px 0 18px}
+.callout p:last-child{margin-bottom:0}
+.callout-warm{background:linear-gradient(to right,#fffbeb,#fffdf5);border:1px solid #fde68a;border-left:4px solid var(--warm);border-radius:8px;padding:14px 18px;margin:12px 0 18px}
+.callout-warm p:last-child{margin-bottom:0}
+.callout-teal{background:linear-gradient(to right,#f0fdfa,#f7fefc);border:1px solid #99f6e4;border-left:4px solid var(--teal);border-radius:8px;padding:14px 18px;margin:12px 0 18px}
+.callout-teal p:last-child{margin-bottom:0}
 
 /* Cards e grades */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--paper)}
-.metric{font-size:1.8rem;font-weight:750;color:var(--green);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper)}
+.metric{font-size:1.85rem;font-weight:800;color:var(--blue-bright);display:block;line-height:1.15;margin-bottom:4px}
 
-/* Frentes de trabalho (6 cards com ícones) */
+/* Frentes de trabalho (6 cards com cores individuais) */
 .frentes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
 .frente-card{background:#fafcff;border:1px solid var(--line);border-radius:10px;padding:18px;transition:transform .15s,box-shadow .15s}
-.frente-card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(13,35,66,.06)}
+.frente-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,35,66,.07)}
 .frente-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.frente-icon{width:38px;height:38px;border-radius:8px;background:var(--light);color:var(--green);display:grid;place-items:center;flex-shrink:0}
+.frente-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.ic-blue{background:#dbeafe;color:#1d4ed8}
+.ic-amber{background:#fef3c7;color:#b45309}
+.ic-teal{background:#ccfbf1;color:#0f766e}
+.ic-purple{background:#ede9fe;color:#6d28d9}
+.ic-rose{background:#ffe4e6;color:#be123c}
+.ic-sky{background:#e0f2fe;color:#0369a1}
 .frente-top h4{margin:0;font-size:1.05rem;color:var(--dark)}
 .frente-card p{margin:0;font-size:.93rem;color:var(--ink)}
 
 /* Linha do tempo (Histórico) */
-.timeline{position:relative;margin:24px 0 8px;padding-left:28px;border-left:3px solid var(--light)}
+.timeline{position:relative;margin:24px 0 8px;padding-left:28px;border-left:3px solid #cbd9ec}
 .timeline-item{position:relative;margin-bottom:22px;padding-left:8px}
 .timeline-item:last-child{margin-bottom:0}
-.timeline-dot{position:absolute;left:-37px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--green);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--green)}
-.timeline-item.current .timeline-dot{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.timeline-year{display:inline-block;background:var(--light);color:var(--dark);font-weight:750;font-size:.85rem;padding:2px 10px;border-radius:999px;margin-bottom:6px}
-.timeline-item.current .timeline-year{background:#fef3c7;color:#78350f}
+.timeline-dot{position:absolute;left:-37px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--blue-bright);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--blue-bright)}
+.timeline-item.current .timeline-dot{background:var(--accent);box-shadow:0 0 0 2px var(--warm)}
+.timeline-year{display:inline-block;background:#e0ecff;color:var(--dark);font-weight:750;font-size:.85rem;padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.timeline-item.current .timeline-year{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
 .timeline-content{background:#fafcff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
 .timeline-content p{margin:0;font-size:.95rem}
 
 /* Edições e Badges de status */
-.edition{border-left:4px solid var(--green);padding-left:20px;margin-top:26px}
+.edition{border-left:4px solid var(--blue-bright);padding-left:20px;margin-top:26px}
 .edition h3{margin-top:4px}
-.status-badge{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:999px;margin-bottom:4px}
+.edition h3::before{display:none}
+.status-badge{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 11px;border-radius:999px;margin-bottom:4px}
 .status-done{background:#e0f2fe;color:#075985}
-.status-active{background:#fef3c7;color:#92400e}
+.status-active{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
 
 /* Arquitetura do Drive (Pastas) */
-.drive-box{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0 20px}
-.drive-path{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;color:var(--dark);padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.drive-box{background:#f5f8fd;border:1px solid #cfddef;border-radius:10px;padding:18px;margin:14px 0 20px}
+.drive-path{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--dark);padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .drive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.folder-item{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px}
+.folder-item{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px;transition:border-color .15s}
+.folder-item:hover{border-color:var(--blue-bright)}
 .folder-icon{color:#d97706;flex-shrink:0;margin-top:2px}
 .folder-info strong{display:block;font-size:.9rem;color:var(--dark);line-height:1.3}
 .folder-info span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35;margin-top:2px;text-align:left}
@@ -109,22 +128,27 @@ p{margin:6px 0 14px}
 .man-c{background:#fce7f3;color:#9d174d}
 .st-ok{background:#dcfce7;color:#166534}
 .st-plan{background:#f1f5f9;color:#475569}
-code.file-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;background:var(--light);color:var(--dark);padding:2px 6px;border-radius:4px}
+code.file-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;background:#e8eff8;color:var(--dark);padding:2px 6px;border-radius:4px}
 .legend-bar{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:.82rem;color:var(--muted);background:#fafcff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:10px}
 
-/* Extensão */
+/* Extensão com identidade visual própria por atividade */
 .extensao-nav{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 28px}
-.extensao-nav a{background:var(--light);color:var(--dark);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
-.extensao-nav a:hover{background:var(--green);color:white}
-.extensao-card{background:#fafcff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:clamp(18px,3vw,28px);margin-top:28px;box-shadow:0 2px 8px rgba(13,35,66,.04)}
+.extensao-nav a{background:var(--light);color:var(--dark);border:1px solid var(--line);padding:7px 15px;border-radius:999px;font-size:.9rem;font-weight:650;text-decoration:none;transition:background .15s,color .15s}
+.extensao-nav a:hover{background:var(--blue-bright);color:white}
+.extensao-card{background:#fafcff;border:1px solid var(--line);border-left:5px solid var(--blue-bright);border-radius:10px;padding:clamp(18px,3vw,28px);margin-top:28px;box-shadow:0 2px 8px rgba(13,35,66,.04)}
+.extensao-card.card-warm{border-left-color:var(--warm);background:#fffdf9}
+.extensao-card.card-teal{border-left-color:var(--teal);background:#f9fefe}
 .extensao-header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
-.extensao-header h3{margin:4px 0 6px;font-size:1.3rem}
+.extensao-header h3{margin:6px 0 6px;font-size:1.32rem}
+.extensao-header h3::before{display:none}
 .extensao-header p{margin-bottom:0}
-.extensao-badge{display:inline-block;background:var(--light);color:var(--green);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:4px}
+.extensao-badge{display:inline-block;background:#dbeafe;color:#1e40af;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:4px}
+.card-warm .extensao-badge{background:#fef3c7;color:#92400e}
+.card-teal .extensao-badge{background:#ccfbf1;color:#115e59}
 
 /* Barras de proporção na tabela de custos */
 .cost-bar-wrap{display:flex;align-items:center;gap:10px}
-.cost-bar{height:8px;background:var(--green);border-radius:4px;min-width:6px}
+.cost-bar{height:8px;background:linear-gradient(90deg,var(--blue-bright),var(--accent));border-radius:4px;min-width:6px}
 
 /* Galeria e Zoom (Lightbox) */
 .photo{background:#e7edf3;border:1px dashed #7f93a8;aspect-ratio:16/10;display:grid;place-items:center;color:var(--muted);text-align:center;padding:12px;border-radius:6px;cursor:pointer;transition:background .15s}
@@ -152,24 +176,25 @@ th{background:var(--light);color:var(--dark)}
 .table-wrap{overflow-x:auto}
 
 /* Materiais e QR Code */
-.materiais-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
-.qr-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;max-width:190px}
+.materiais-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(to right,#fafcff,#f2f7ff)}
+.materiais-grid h3::before{display:none}
+.qr-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;max-width:190px;box-shadow:0 2px 8px rgba(13,35,66,.05)}
 .qr-box img{width:140px;height:140px;display:block;margin:0 auto 8px}
 .qr-box span{display:block;font-size:.78rem;color:var(--muted);line-height:1.3}
 @media (max-width:680px){.materiais-grid{grid-template-columns:1fr}.qr-box{max-width:none}}
 
 /* Rodapé e utilitários */
-footer{background:var(--dark);color:white;padding:28px 0;font-size:.9rem}
-footer a{color:white}
+footer{background:var(--dark);color:white;padding:28px 0;font-size:.9rem;border-top:4px solid var(--accent)}
+footer a{color:#ffd984}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:10px;top:10px;background:white;padding:10px;z-index:200}
 
 @media print{
   .nav,.notice,.skip,.extensao-nav,.hero-actions,.lightbox{display:none!important}
   body{background:white}
-  .hero,.institution,footer{background:white;color:black}
+  .hero,.institution,footer{background:white;color:black;border:0}
   section{break-inside:auto;border:0;padding:12px 0;box-shadow:none}
-  .extensao-card,.frente-card,.highlight-card,.drive-box,.folder-item{background:white;box-shadow:none;border:1px solid #ccc}
+  .extensao-card,.frente-card,.drive-box,.folder-item,.callout,.callout-warm,.callout-teal{background:white;box-shadow:none;border:1px solid #ccc}
   .card,figure,.timeline-item{break-inside:avoid}
 }
 </style>
@@ -205,46 +230,28 @@ footer a{color:white}
 
 <main class="wrap" id="conteudo">
 
-<!-- Faixa de números-chave para apresentação rápida -->
-<div class="highlights" aria-label="Indicadores gerais do projeto">
-  <div class="highlight-card">
-    <div class="metric">2022</div>
-    <span>Ano de fundação no câmpus</span>
-  </div>
-  <div class="highlight-card">
-    <div class="metric">6</div>
-    <span>Frentes técnicas e de gestão</span>
-  </div>
-  <div class="highlight-card">
-    <div class="metric">3</div>
-    <span>Frentes contínuas de extensão</span>
-  </div>
-  <div class="highlight-card">
-    <div class="metric">8</div>
-    <span>Roteiros técnicos de maquinário criados</span>
-  </div>
-</div>
-
 <section id="sobre">
   <h2>Sobre o projeto</h2>
   <h3>Descrição</h3>
-  <p>O Baja SAE é um programa educacional que desafia estudantes de engenharia a projetar, fabricar, testar e competir com um veículo off-road de pequeno porte, aplicando na prática os conhecimentos adquiridos durante a graduação.</p>
-  <p>Sua criação foi motivada pela necessidade da comunidade acadêmica e do setor industrial de formar engenheiros com experiência prática, capazes de resolver problemas reais, trabalhar em equipe e desenvolver soluções de engenharia além do ambiente teórico da sala de aula. Como resultado, o projeto contribui para a formação profissional dos estudantes e para o fortalecimento da inovação tecnológica e da integração entre universidade e indústria.</p>
+  <p>O <a href="https://saebrasil.org.br/eventos/baja-nacional/" target="_blank" rel="noopener noreferrer">Baja SAE BRASIL</a> é um programa educacional que desafia estudantes de engenharia a <strong>projetar, fabricar, testar e competir</strong> com um veículo off-road de pequeno porte, aplicando na prática os conhecimentos adquiridos durante a graduação.</p>
+  <p>Sua criação foi motivada pela necessidade da comunidade acadêmica e do setor industrial de formar engenheiros com experiência prática, capazes de resolver problemas reais, trabalhar em equipe e desenvolver soluções de engenharia além do ambiente teórico da sala de aula. Como resultado, o projeto contribui para a formação profissional dos estudantes e para o fortalecimento da <strong>inovação tecnológica</strong> e da integração entre universidade e indústria.</p>
 
   <h3>Objetivos e justificativa</h3>
-  <p>A ação tem como objetivo proporcionar aos estudantes uma formação prática em engenharia por meio do desenvolvimento de veículos off-road, integrando conhecimentos técnicos, gestão de projetos, trabalho em equipe e inovação tecnológica. Sua relevância social está na formação de profissionais mais preparados para os desafios da indústria, no fortalecimento da relação entre universidade e sociedade e na disseminação do conhecimento científico e tecnológico por meio de atividades educacionais e competições estudantis.</p>
+  <div class="callout">
+    <p>A ação tem como objetivo proporcionar aos estudantes uma <strong>formação prática em engenharia</strong> por meio do desenvolvimento de veículos off-road, integrando conhecimentos técnicos, gestão de projetos, trabalho em equipe e inovação tecnológica. Sua relevância social está na preparação de profissionais para os desafios da indústria, no fortalecimento da relação entre universidade e sociedade e na disseminação do conhecimento científico e tecnológico por meio de atividades educacionais e competições estudantis.</p>
+  </div>
 
   <h3>Público-alvo</h3>
-  <p>A comunidade atendida pelo projeto é formada principalmente por estudantes de graduação em Engenharia e áreas correlatas, que participam das atividades de projeto, fabricação, testes e gestão do veículo Baja. Indiretamente, a ação também beneficia a comunidade acadêmica, empresas parceiras e a sociedade em geral, ao promover a formação de profissionais mais qualificados, incentivar a inovação tecnológica e fortalecer a integração entre universidade, indústria e comunidade.</p>
+  <p>A comunidade atendida pelo projeto é formada principalmente por <strong>estudantes de graduação em Engenharia e áreas correlatas</strong>, que participam das atividades de projeto, fabricação, testes e gestão do veículo Baja. Indiretamente, a ação também beneficia a comunidade acadêmica, empresas parceiras e a sociedade em geral, ao promover a formação de profissionais mais qualificados e fortalecer a integração entre universidade, indústria e comunidade.</p>
 
   <h3>Metodologia geral</h3>
   <p>No projeto Baja SAE, as ações são organizadas e executadas sob uma estrutura que simula uma pequena empresa de engenharia automotiva. Estudantes de graduação gerenciam todo o ciclo de vida de um protótipo off-road monoposto — desde a captação de recursos e o projeto conceitual até a manufatura, testes e operação em pista.</p>
-  <p>Para evitar gargalos e garantir especialização técnica, a equipe é dividida em frentes de trabalho interdependentes, lideradas por um Capitão e gerentes de área:</p>
+  <p>Para evitar gargalos e garantir especialização técnica, a equipe é dividida em <strong>seis frentes de trabalho interdependentes</strong>, lideradas por um Capitão e gerentes de área:</p>
 
   <div class="frentes-grid">
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon" aria-hidden="true">
+        <div class="frente-icon ic-blue" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
         <h4>Gestão e Administrativo</h4>
@@ -254,7 +261,7 @@ footer a{color:white}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon" aria-hidden="true">
+        <div class="frente-icon ic-amber" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h4>Estrutura e Ergonomia</h4>
@@ -264,7 +271,7 @@ footer a{color:white}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon" aria-hidden="true">
+        <div class="frente-icon ic-teal" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </div>
         <h4>Suspensão e Direção</h4>
@@ -274,7 +281,7 @@ footer a{color:white}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon" aria-hidden="true">
+        <div class="frente-icon ic-purple" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
         <h4>Powertrain (Transmissão)</h4>
@@ -284,7 +291,7 @@ footer a{color:white}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon" aria-hidden="true">
+        <div class="frente-icon ic-rose" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
         </div>
         <h4>Freios</h4>
@@ -294,7 +301,7 @@ footer a{color:white}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon" aria-hidden="true">
+        <div class="frente-icon ic-sky" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
         <h4>Elétrica e Eletrônica</h4>
@@ -306,7 +313,7 @@ footer a{color:white}
 
 <section id="historico">
   <h2>Histórico</h2>
-  <p>O projeto teve início em 2022 no IFSP Câmpus Hortolândia e, desde então, vem combinando o desenvolvimento técnico do protótipo off-road com ações de extensão e divulgação científica junto à comunidade interna e externa. Ao longo dos ciclos, a equipe participou de competições regionais da SAE Brasil e enfrentou desafios de estruturação até chegar, em 2026, a um momento de reorganização interna para garantir a continuidade do projeto.</p>
+  <p>O projeto teve início em <strong>2022</strong> no IFSP Câmpus Hortolândia e, desde então, vem combinando o desenvolvimento técnico do protótipo off-road com ações de extensão e divulgação científica junto à comunidade interna e externa. Ao longo dos ciclos, a equipe participou de competições regionais da SAE Brasil e enfrentou desafios de estruturação até chegar, em <strong>2026</strong>, a um momento de reorganização interna para garantir a continuidade do projeto.</p>
 
   <div class="timeline" aria-label="Linha do tempo do projeto">
     <div class="timeline-item">
@@ -321,7 +328,7 @@ footer a{color:white}
       <div class="timeline-dot" aria-hidden="true"></div>
       <span class="timeline-year">2023 · 1ª Competição Regional</span>
       <div class="timeline-content">
-        <p>Participação na primeira competição regional em São João del-Rei (MG), ainda sem levar o protótipo, com foco em aprendizado e benchmarking.</p>
+        <p>Participação na primeira competição regional em <strong>São João del-Rei (MG)</strong>, ainda sem levar o protótipo, com foco em aprendizado e benchmarking.</p>
       </div>
     </div>
 
@@ -337,7 +344,7 @@ footer a{color:white}
       <div class="timeline-dot" aria-hidden="true"></div>
       <span class="timeline-year">2025 · Regional Piracicaba (SP)</span>
       <div class="timeline-content">
-        <p>Participação em competição regional levando o carro pela primeira vez (ainda sem rodar) e passando pelo ICTS com recebimento de orientações e feedbacks técnicos.</p>
+        <p>Participação em competição regional levando o carro pela primeira vez (ainda sem rodar) e passando pelo <strong>ICTS</strong> com recebimento de orientações e feedbacks técnicos.</p>
       </div>
     </div>
 
@@ -345,7 +352,7 @@ footer a{color:white}
       <div class="timeline-dot" aria-hidden="true"></div>
       <span class="timeline-year">2026/2 · Ciclo Atual</span>
       <div class="timeline-content">
-        <p>Reestruturação interna da equipe (2 membros ativos), governança do Drive, Plano Diretor e Roadmap (2027–2031), tutoriais de onboarding e roteirização de capacitação técnica do laboratório.</p>
+        <p>Reestruturação interna da equipe (2 membros ativos), governança do Drive, <strong>Plano Diretor e Roadmap (2027–2031)</strong>, tutoriais de onboarding e roteirização de capacitação técnica do laboratório.</p>
       </div>
     </div>
     <!-- Acrescente um bloco .timeline-item para cada nova edição. -->
@@ -376,7 +383,9 @@ footer a{color:white}
     <p><strong>Data ou período:</strong> 2º semestre de 2026 <br><strong>Local:</strong> IFSP Câmpus Hortolândia</p>
 
     <h4>Situação da equipe e estratégia de continuidade</h4>
-    <p>Em 2026, a equipe atravessou um período crítico de evasão e formatura de integrantes, restando apenas <strong>2 membros ativos</strong>. Diante desse cenário, o semestre foi dedicado à reestruturação completa da governança do projeto — criando uma base documental, estratégica e de treinamento para que a nova geração de estudantes consiga assumir o Baja IFSPeed sem perda de histórico.</p>
+    <div class="callout-warm">
+      <p>Em 2026, a equipe atravessou um período crítico de evasão e formatura de integrantes, restando apenas <strong>2 membros ativos</strong>. Diante desse cenário, o semestre foi dedicado à <strong>reestruturação completa da governança do projeto</strong> — criando uma base documental, estratégica e de treinamento para que a nova geração de estudantes consiga assumir o Baja IFSPeed sem perda de histórico.</p>
+    </div>
 
     <h4>Pilares da reorganização interna</h4>
     <ul>
@@ -556,19 +565,15 @@ footer a{color:white}
     </div><!-- Substitua cada div.photo por <img src="imagens/foto.jpg" alt="Descrição da atividade">. Use imagens autorizadas. -->
 
     <h4>Dificuldades, lições aprendidas e recomendações</h4>
-    <p>A permanência de apenas 2 integrantes exigiu priorizar a governança, a documentação e o planejamento de longo prazo (2027–2031) em vez de avançar diretamente na manufatura pesada do protótipo. Os feedbacks recebidos no ICTS em Piracicaba (2025) e a experiência de reestruturação em 2026 mostraram que a continuidade do Baja IFSPeed depende de transferência de conhecimento estruturada. Para a próxima edição, recomenda-se aprovar os 8 roteiros já escritos, concluir as gravações em vídeo (começando pelos itens de Prioridade 1) e realizar processo seletivo utilizando o novo kit de onboarding.</p>
-
-    <h4>Documentação da edição</h4>
-    <ul>
-      <li>[Link para o relatório resumido da edição em PDF]</li>
-      <li>[Link para a pasta desta edição no GitHub]</li>
-    </ul>
+    <div class="callout">
+      <p>A permanência de apenas 2 integrantes exigiu priorizar a <strong>governança, a documentação e o planejamento de longo prazo (2027–2031)</strong> em vez de avançar diretamente na manufatura pesada do protótipo. Os feedbacks recebidos no ICTS em Piracicaba (2025) e a experiência de reestruturação em 2026 mostraram que a continuidade do Baja IFSPeed depende de transferência de conhecimento estruturada. Para a próxima edição, recomenda-se aprovar os 8 roteiros já escritos, concluir as gravações em vídeo (começando pelos itens de Prioridade 1) e realizar processo seletivo utilizando o novo kit de onboarding.</p>
+    </div>
   </article>
 </section>
 
 <section id="extensao">
   <h2>Extensão</h2>
-  <p>Ações de extensão universitária, integração estudantil e divulgação científica promovidas pelo Projeto Baja IFSPeed junto à comunidade interna e externa.</p>
+  <p>Ações de extensão universitária, integração estudantil e divulgação científica promovidas pelo <strong>Projeto Baja IFSPeed</strong> junto à comunidade interna e externa.</p>
 
   <div class="extensao-nav" aria-label="Atalhos das atividades de extensão">
     <a href="#extensao-rolima">01. Competição de Rolimã</a>
@@ -583,7 +588,7 @@ footer a{color:white}
       <p><strong>Edição de referência:</strong> 3ª Competição de Rolimã - 2026 &nbsp;|&nbsp; <strong>Local:</strong> IFSP Câmpus Hortolândia</p>
     </div>
     <h4>Objetivo e público participante</h4>
-    <p>Realizada com o objetivo de promover integração, diversão e trabalho em equipe por meio de uma atividade prática e competitiva. Embora o foco principal tenha sido os alunos do 1º ano do IFSP Hortolândia, a edição contou também com a participação de <strong>duas escolas estaduais parceiras</strong> por meio do programa <strong>Ciência Cidadã</strong>, ampliando o alcance comunitário do evento.</p>
+    <p>Realizada com o objetivo de promover <strong>integração, diversão e trabalho em equipe</strong> por meio de uma atividade prática e competitiva. Embora o foco principal tenha sido os alunos do 1º ano do IFSP Hortolândia, a edição contou também com a participação de <strong>duas escolas estaduais parceiras</strong> por meio do programa <strong>Ciência Cidadã</strong>, ampliando o alcance comunitário do evento.</p>
     <div class="grid">
       <div class="card"><span class="metric">[Nº]</span>Equipes participantes</div>
       <div class="card"><span class="metric">[Nº]</span>Inscritos totais</div>
@@ -649,7 +654,9 @@ footer a{color:white}
       <figure><div class="photo" tabindex="0">[Foto da interação com as escolas e premiação]</div><figcaption>[Legenda, data e crédito]</figcaption></figure>
     </div><!-- Substitua cada div.photo por <img src="imagens/foto.jpg" alt="Descrição da atividade">. Use imagens autorizadas. -->
     <h4>Dificuldades e lições aprendidas</h4>
-    <p>A organização conduziu bem o evento, mas postos críticos como credenciamento e vistoria de segurança operaram com equipe reduzida (apenas 1 avaliador e 1 checklist na vistoria), gerando filas. Também foram observadas inscrições duplicadas, participantes não inscritos, desconhecimento do nome da equipe no credenciamento e baixa leitura prévia do regulamento (com alegações de autorizações informais para modificações). Na pista, disputas apertadas e ultrapassagens da linha limite por empurradores geraram dúvidas na arbitragem pela ausência de vídeo. Além disso, o painel de acompanhamento era pequeno, a barraca da organização foi ocupada por participantes, parte do público saiu antes da entrega final dos brindes e os troféus em impressão 3D não ficaram prontos a tempo.</p>
+    <div class="callout-warm">
+      <p>A organização conduziu bem o evento, mas postos críticos como credenciamento e vistoria de segurança operaram com equipe reduzida (apenas 1 avaliador e 1 checklist na vistoria), gerando filas. Também foram observadas inscrições duplicadas, participantes não inscritos, desconhecimento do nome da equipe no credenciamento e baixa leitura prévia do regulamento (com alegações de autorizações informais para modificações). Na pista, disputas apertadas e ultrapassagens da linha limite por empurradores geraram dúvidas na arbitragem pela ausência de vídeo. Além disso, o painel de acompanhamento era pequeno, a barraca da organização foi ocupada por participantes, parte do público saiu antes da entrega final dos brindes e os troféus em impressão 3D não ficaram prontos a tempo.</p>
+    </div>
     <h4>Recomendações para as próximas edições</h4>
     <ul>
       <li><strong>Equipe e vistoria:</strong> Ampliar voluntários, disponibilizar mais avaliadores e múltiplas cópias de checklists padronizados com critérios claros de aprovação.</li>
@@ -657,21 +664,16 @@ footer a{color:white}
       <li><strong>Arbitragem e estrutura:</strong> Instalar câmeras na largada e chegada, definir previamente no regulamento o rito de penalidades/desclassificação, ampliar o painel de chaves, delimitar áreas (organização, equipes e público) e adicionar sonorização/locução.</li>
       <li><strong>Materiais e premiação:</strong> Iniciar a impressão 3D dos troféus com antecedência (com testes e margem para reimpressão), entregar brindes já no credenciamento e armazenar os pneus doados para reutilização.</li>
     </ul>
-    <h4>Documentação</h4>
-    <ul>
-      <li>[Link para o relatório completo da 3ª Competição de Rolimã - 2026]</li>
-      <li>[Link para fichas de inscrição e listas de presença]</li>
-    </ul>
   </article>
 
-  <article class="extensao-card" id="extensao-bajunino">
+  <article class="extensao-card card-warm" id="extensao-bajunino">
     <div class="extensao-header">
       <span class="extensao-badge">Atividade 02 · Integração Cultural e Captação de Recursos</span>
       <h3>Bajunino</h3>
       <p><strong>Edições:</strong> 2024, 2025 e 2026 (3 participações consecutivas) &nbsp;|&nbsp; <strong>Período:</strong> Junho/Julho (tarde) &nbsp;|&nbsp; <strong>Local:</strong> IFSP Câmpus Hortolândia</p>
     </div>
     <h4>Descrição e objetivos da ação</h4>
-    <p>O <strong>Bajunino</strong> é a participação temática da equipe Baja IFSPeed na festa junina aberta ao público promovida anualmente pelo IFSP Câmpus Hortolândia. Realizado ao longo de uma tarde (normalmente em junho e ocasionalmente em julho), o evento tem como objetivo fortalecer o convívio comunitário e a integração entre discentes, docentes, familiares, amigos e moradores da região.</p>
+    <p>O <strong>Bajunino</strong> é a participação temática da equipe Baja IFSPeed na festa junina aberta ao público promovida anualmente pelo IFSP Câmpus Hortolândia. Realizado ao longo de uma tarde (normalmente em junho e ocasionalmente em julho), o evento tem como objetivo fortalecer o <strong>convívio comunitário</strong> e a integração entre discentes, docentes, familiares, amigos e moradores da região.</p>
 
     <h4>Dinâmica do evento e organização da equipe</h4>
     <p>Durante a festividade, as turmas do câmpus e a equipe Baja montam suas próprias barracas, oferecendo uma grande variedade de comidas e bebidas típicas — como cachorro-quente, pastel, espetinho, bolos, doces, brigadeiro, algodão-doce, refrigerante e soda italiana. O evento também abre espaço para barracas de <strong>projetos sociais da cidade</strong>, que comercializam artesanato e doces, ampliando o caráter solidário e cultural da celebração.</p>
@@ -692,7 +694,7 @@ footer a{color:white}
     </div><!-- Substitua cada div.photo por <img src="imagens/foto.jpg" alt="Descrição da atividade">. Use imagens autorizadas. -->
   </article>
 
-  <article class="extensao-card" id="extensao-portas-abertas">
+  <article class="extensao-card card-teal" id="extensao-portas-abertas">
     <div class="extensao-header">
       <span class="extensao-badge">Atividade 03 · Divulgação Científica</span>
       <h3>IF de Portas Abertas</h3>
@@ -701,7 +703,7 @@ footer a{color:white}
     <h4>Descrição e objetivos da ação</h4>
     <p>A equipe Baja IFSPeed participa regularmente do <strong>IF de Portas Abertas</strong>, evento institucional dedicado a receber estudantes da rede básica, familiares e visitantes da comunidade externa para conhecerem os cursos, projetos e laboratórios do câmpus.</p>
     <h4>Atividades realizadas</h4>
-    <p>Durante o evento, os integrantes da equipe realizam a apresentação do projeto Baja SAE, explicam as etapas de concepção, projeto e manufatura do protótipo off-road e conduzem visitas guiadas pelo laboratório de mecânica, demonstrando ferramentas, equipamentos e o funcionamento das frentes de engenharia para futuros estudantes.</p>
+    <p>Durante o evento, os integrantes da equipe realizam a <strong>apresentação do projeto Baja SAE</strong>, explicam as etapas de concepção, projeto e manufatura do protótipo off-road e conduzem <strong>visitas guiadas pelo laboratório de mecânica</strong>, demonstrando ferramentas, equipamentos e o funcionamento das frentes de engenharia para futuros estudantes.</p>
     <h4>Registro fotográfico</h4>
     <div class="gallery">
       <figure><div class="photo" tabindex="0">[Foto da exposição do protótipo no IF de Portas Abertas]</div><figcaption>[Legenda, data e crédito]</figcaption></figure>
@@ -709,7 +711,9 @@ footer a{color:white}
       <figure><div class="photo" tabindex="0">[Foto da interação com os estudantes visitantes]</div><figcaption>[Legenda, data e crédito]</figcaption></figure>
     </div><!-- Substitua cada div.photo por <img src="imagens/foto.jpg" alt="Descrição da atividade">. Use imagens autorizadas. -->
     <h4>Resultados e impacto na comunidade</h4>
-    <p>A atividade desperta o interesse de jovens estudantes pelas áreas de engenharia, mecânica e automação, aproxima a comunidade externa da rotina universitária e funciona como uma vitrine permanente para atrair futuros integrantes para o projeto.</p>
+    <div class="callout-teal">
+      <p>A atividade desperta o interesse de jovens estudantes pelas áreas de <strong>engenharia, mecânica e automação</strong>, aproxima a comunidade externa da rotina universitária e funciona como uma vitrine permanente para atrair futuros integrantes para o projeto.</p>
+    </div>
   </article>
 </section>
 
@@ -720,7 +724,7 @@ footer a{color:white}
   <div class="card materiais-grid">
     <div>
       <h3 style="margin-top:0">Acervo digital e repositório</h3>
-      <p>Os documentos públicos, modelos padronizados e materiais de apoio das ações de extensão estão reunidos no repositório institucional da equipe (<a href="https://anarobin-design.github.io/Projeto-Baja-IFSPeed-/#materiais" target="_blank" rel="noopener noreferrer">https://anarobin-design.github.io/Projeto-Baja-IFSPeed-/#materiais</a>). Arquivos internos de gestão, o Plano Diretor (2027–2031) e o banco de roteiros e vídeos de capacitação do laboratório ficam organizados no Google Drive oficial do projeto (<em>Projeto Baja IFSPeed - HTO</em>), com acesso concedido aos membros ativos pela coordenação:</p>
+      <p>Os documentos públicos, modelos padronizados e materiais de apoio das ações de extensão estão reunidos no repositório institucional da equipe (<a href="https://anarobin-design.github.io/Projeto-Baja-IFSPeed-/#materiais" target="_blank" rel="noopener noreferrer">https://anarobin-design.github.io/Projeto-Baja-IFSPeed-/#materiais</a>). Arquivos internos de gestão, o <strong>Plano Diretor (2027–2031)</strong> e o banco de roteiros e vídeos de capacitação do laboratório ficam organizados no Google Drive oficial do projeto (<em>Projeto Baja IFSPeed - HTO</em>), com acesso concedido aos membros ativos pela coordenação:</p>
       <ul>
         <li>Manual de organização e execução (README)</li>
         <li>Tutoriais de Iniciação de Novos Membros (guia de uso do Drive e onboarding)</li>
