@@ -78,8 +78,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   0%{opacity:.78;transform:translate(4px,0) scale(.5)}
   100%{opacity:0;transform:translate(-18px,-10px) scale(1.5)}
 }
+
+/* Confetes juninos nas fotos do Bajunino */
+.bajunino-gallery{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.bajunino-gallery figure{position:relative;overflow:visible}
+.bajunino-gallery figure img{aspect-ratio:4/5}
+.junino-confetti{position:absolute;pointer-events:none;z-index:30;will-change:transform,opacity;animation:confettiBurst var(--dur,950ms) cubic-bezier(.16,.84,.44,1) forwards}
+.junino-confetti.flag{width:10px;height:12px;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.junino-confetti.dot{width:8px;height:8px;border-radius:50%}
+.junino-confetti.strip{width:5px;height:11px;border-radius:2px}
+@keyframes confettiBurst{
+  0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(.6)}
+  65%{opacity:1}
+  100%{opacity:0;transform:translate(var(--tx,0px),var(--ty,-80px)) rotate(var(--rot,360deg)) scale(1.1)}
+}
+
 @media (prefers-reduced-motion:reduce){
-  .baja-runner,.baja-car,.baja-wheel,.baja-dust span{animation:none!important}
+  .baja-runner,.baja-car,.baja-wheel,.baja-dust span,.junino-confetti{animation:none!important}
   .baja-runner{left:14px}
 }
 
@@ -236,7 +251,7 @@ footer a{color:#ffd984}
 .skip:focus{left:10px;top:10px;background:white;padding:10px;z-index:200}
 
 @media print{
-  .nav,.notice,.skip,.extensao-nav,.hero-actions,.lightbox,.baja-track,.baja-track-inline,.baja-track-footer{display:none!important}
+  .nav,.notice,.skip,.extensao-nav,.hero-actions,.lightbox,.baja-track,.baja-track-inline,.baja-track-footer,.junino-confetti{display:none!important}
   body{background:white}
   .hero,.institution,footer{background:white;color:black;border:0}
   section{break-inside:auto;border:0;padding:12px 0;box-shadow:none}
@@ -699,15 +714,11 @@ footer a{color:#ffd984}
       <div class="baja-runner inline-speed" title="Carrinho de Rolimã na pista!">
         <div class="baja-dust dark-dust"><span></span><span></span><span></span></div>
         <svg class="baja-car" width="76" height="36" viewBox="0 0 76 36" fill="none">
-          <!-- Prancha de madeira do rolimã -->
           <path d="M10 23 L62 23 L68 20 L68 25 L10 25 Z" fill="#d97706" stroke="#0d2342" stroke-width="1.5" stroke-linejoin="round"/>
-          <!-- Encosto -->
           <path d="M16 23 L13 12 L18 12 L20 23 Z" fill="#b45309" stroke="#0d2342" stroke-width="1.4"/>
-          <!-- Piloto de capacete -->
           <circle cx="29" cy="11" r="4.5" fill="#2563eb" stroke="#0d2342" stroke-width="1.4"/>
           <path d="M30 10 H33.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M26 16 L36 22" stroke="#163a6b" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Rolamentos -->
           <g class="baja-wheel">
             <circle cx="19" cy="28" r="5" fill="#475569" stroke="#0d2342" stroke-width="1.6"/>
             <circle cx="19" cy="28" r="1.8" fill="#e9ad35"/>
@@ -821,8 +832,11 @@ footer a{color:#ffd984}
     </ul>
 
     <h4>Registro fotográfico</h4>
-    <div class="gallery gallery-single">
-      <figure><img src="imagens/bajunino.jpg" alt="Equipe e barraca do Baja IFSPeed durante o Bajunino"></figure>
+    <div class="gallery bajunino-gallery">
+      <figure><img src="imagens/bajunino_01.png" alt="Integrantes do Baja IFSPeed na mesa de doces do Bajunino"></figure>
+      <figure><img src="imagens/bajunino_02.png" alt="Atendimento na barraca do Baja IFSPeed durante o Bajunino"></figure>
+      <figure><img src="imagens/bajunino_03.png" alt="Equipe preparando lanches na chapa durante o Bajunino"></figure>
+      <figure><img src="imagens/bajunino_04.png" alt="Preparo de cachorro-quente e espetinhos na barraca do Bajunino"></figure>
     </div>
   </article>
 
@@ -971,6 +985,39 @@ footer a{color:#ffd984}
         e.preventDefault();
         openLightbox(fig);
       }
+    });
+  });
+
+  /* Chuva de confetes e bandeirinhas juninas ao passar o mouse nas fotos do Bajunino */
+  const confettiColors = ['#e9ad35','#2563eb','#d97706','#10b981','#ef4444','#f59e0b'];
+  const confettiShapes = ['flag','dot','strip'];
+
+  function burstJuninoConfetti(fig){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = fig.getBoundingClientRect();
+    for(let i = 0; i < 18; i++){
+      const piece = document.createElement('span');
+      const shape = confettiShapes[i % confettiShapes.length];
+      piece.className = 'junino-confetti ' + shape;
+      piece.style.backgroundColor = confettiColors[i % confettiColors.length];
+      piece.style.left = (15 + Math.random() * (rect.width - 30)) + 'px';
+      piece.style.top = (10 + Math.random() * (rect.height * 0.45)) + 'px';
+      piece.style.setProperty('--tx', ((Math.random() - 0.5) * 140) + 'px');
+      piece.style.setProperty('--ty', (-45 - Math.random() * 85) + 'px');
+      piece.style.setProperty('--rot', ((Math.random() - 0.5) * 720) + 'deg');
+      piece.style.setProperty('--dur', (750 + Math.random() * 450) + 'ms');
+      fig.appendChild(piece);
+      piece.addEventListener('animationend', () => piece.remove());
+    }
+  }
+
+  document.querySelectorAll('.bajunino-gallery figure').forEach(fig => {
+    let cooldown = false;
+    fig.addEventListener('mouseenter', () => {
+      if(cooldown) return;
+      cooldown = true;
+      burstJuninoConfetti(fig);
+      setTimeout(() => { cooldown = false; }, 550);
     });
   });
 
