@@ -42,21 +42,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .btn-doc{background:var(--blue-bright);color:white;box-shadow:0 2px 8px rgba(37,99,235,.22)}
 .btn-doc:hover{background:var(--dark);color:white;transform:translateY(-1px)}
 
-/* Animações do Bajinha e do Rolimã na pista */
-.baja-track{position:relative;height:46px;margin-top:24px;overflow:hidden;pointer-events:auto}
+/* Animações do Bajinha, Easter Egg Turbo e Rolimã na pista */
+.baja-track{position:relative;height:48px;margin-top:24px;overflow:hidden;pointer-events:auto}
 .baja-track-inline{position:relative;height:44px;margin:18px 0 8px;overflow:hidden;border-bottom:2px dashed #cbd9ec;background:linear-gradient(to top,rgba(232,239,248,.55),transparent);border-radius:6px 6px 0 0}
 .baja-track-footer{position:relative;height:44px;margin-bottom:14px;overflow:hidden;border-bottom:1px dashed rgba(255,255,255,.22)}
-.baja-runner{position:absolute;bottom:2px;left:-150px;display:flex;align-items:flex-end;gap:4px;animation:bajaDrive 14s linear infinite;cursor:pointer}
+.baja-runner{position:absolute;bottom:2px;left:-150px;display:flex;align-items:flex-end;gap:4px;animation:bajaDrive 14s linear infinite;cursor:pointer;user-select:none}
 .baja-runner.inline-speed{animation:bajaDriveInline 11s linear infinite}
 .baja-runner.footer-speed{animation:bajaDrive 17s linear infinite}
 .baja-runner:hover .baja-vrum{opacity:1;transform:translateY(-2px) scale(1.06)}
-.baja-car{animation:bajaBounce .36s ease-in-out infinite alternate;transform-origin:center bottom}
+.baja-car{animation:bajaBounce .36s ease-in-out infinite alternate;transform-origin:center bottom;transition:transform .2s}
+.baja-runner.turbo .baja-car{animation:bajaTurboHop .45s cubic-bezier(.22,1.2,.36,1)}
+.baja-runner.turbo .baja-vrum{background:#ffedd5;color:#9a3412;transform:scale(1.18) translateY(-4px)}
+.baja-runner.turbo .baja-dust span{animation-duration:.35s!important;background:rgba(255,237,213,.9)}
 .baja-wheel{transform-box:fill-box;transform-origin:center;animation:bajaSpin .42s linear infinite}
 .baja-dust span{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(238,244,252,.55);margin-right:2px;animation:dustPuff .85s ease-out infinite}
 .baja-dust.dark-dust span{background:rgba(100,116,139,.35)}
 .baja-dust span:nth-child(2){width:10px;height:10px;animation-delay:.22s}
 .baja-dust span:nth-child(3){width:6px;height:6px;animation-delay:.46s}
-.baja-vrum{background:var(--accent);color:var(--dark);font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin-bottom:24px;opacity:.9;transition:opacity .2s,transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.22);white-space:nowrap}
+.baja-vrum{background:var(--accent);color:var(--dark);font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin-bottom:24px;opacity:.9;transition:opacity .2s,transform .2s,background .2s;box-shadow:0 2px 6px rgba(0,0,0,.22);white-space:nowrap}
 .baja-vrum.vrum-blue{background:var(--blue-bright);color:#fff}
 
 @keyframes bajaDrive{
@@ -70,6 +73,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 @keyframes bajaBounce{
   0%{transform:translateY(0) rotate(0deg)}
   100%{transform:translateY(-2.5px) rotate(-1.2deg)}
+}
+@keyframes bajaTurboHop{
+  0%{transform:translateY(0) rotate(0deg)}
+  35%{transform:translateY(-11px) rotate(-8deg)}
+  75%{transform:translateY(-3px) rotate(2deg)}
+  100%{transform:translateY(0) rotate(0deg)}
 }
 @keyframes bajaSpin{
   to{transform:rotate(360deg)}
@@ -93,8 +102,34 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   100%{opacity:0;transform:translate(var(--tx,0px),var(--ty,-80px)) rotate(var(--rot,360deg)) scale(1.1)}
 }
 
+/* Faíscas de solda/esmeril na tabela do laboratório */
+.lab-table tbody tr.spark-row{position:relative;transition:background .15s}
+.lab-table tbody tr.spark-row:hover{background:#fffbeb}
+.weld-spark{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:500;box-shadow:0 0 6px #f59e0b;animation:sparkFly var(--sdur,550ms) ease-out forwards}
+@keyframes sparkFly{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--sx,20px),var(--sy,25px)) scale(.2)}
+}
+
+/* Semáforo de largada na Competição de Rolimã */
+.start-lights{display:inline-flex;align-items:center;gap:6px;background:#0d2342;padding:5px 10px;border-radius:999px;border:1px solid #334155;cursor:pointer;vertical-align:middle;margin-left:8px;box-shadow:0 2px 6px rgba(13,35,66,.2)}
+.start-lights .bulb{width:11px;height:11px;border-radius:50%;background:#334155;transition:background .18s,box-shadow .18s}
+.start-lights .bulb.red.on{background:#ef4444;box-shadow:0 0 8px #ef4444}
+.start-lights .bulb.yellow.on{background:#f59e0b;box-shadow:0 0 8px #f59e0b}
+.start-lights .bulb.green.on{background:#22c55e;box-shadow:0 0 10px #22c55e}
+.start-lights-label{font-size:.68rem;font-weight:800;color:#eef4fc;letter-spacing:.05em;text-transform:uppercase;margin-left:2px}
+
+/* Bandeira quadriculada no link Voltar ao início */
+.back-top-link{display:inline-flex;align-items:center;gap:7px;margin-top:6px}
+.checkered-flag{display:inline-block;transform-origin:bottom left;transition:transform .2s}
+.back-top-link:hover .checkered-flag{animation:flagWave .65s ease-in-out infinite alternate}
+@keyframes flagWave{
+  0%{transform:rotate(0deg) skewX(0deg)}
+  100%{transform:rotate(-14deg) skewX(-6deg)}
+}
+
 @media (prefers-reduced-motion:reduce){
-  .baja-runner,.baja-car,.baja-wheel,.baja-dust span,.junino-confetti{animation:none!important}
+  .baja-runner,.baja-car,.baja-wheel,.baja-dust span,.junino-confetti,.weld-spark,.checkered-flag,.frente-icon svg{animation:none!important}
   .baja-runner{left:14px}
 }
 
@@ -113,7 +148,7 @@ main strong{color:var(--dark)}
 section{background:var(--paper);padding:clamp(22px,4vw,38px);margin:0 0 24px;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px rgba(13,35,66,.03)}
 h2{font-size:1.65rem;line-height:1.25;color:var(--dark);margin:0 0 20px;padding-bottom:12px;position:relative;border-bottom:2px solid var(--light)}
 h2::after{content:"";position:absolute;left:0;bottom:-2px;width:72px;height:3px;background:linear-gradient(90deg,var(--blue-bright),var(--accent));border-radius:2px}
-h3{color:var(--green);margin:26px 0 10px;font-size:1.22rem;display:flex;align-items:center;gap:8px}
+h3{color:var(--green);margin:26px 0 10px;font-size:1.22rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h3::before{content:"";display:inline-block;width:5px;height:18px;background:var(--accent);border-radius:3px;flex-shrink:0}
 h4{margin:20px 0 8px;color:var(--dark);font-size:1.04rem}
 p{margin:6px 0 14px}
@@ -132,12 +167,19 @@ p{margin:6px 0 14px}
 .card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper)}
 .metric{font-size:1.85rem;font-weight:800;color:var(--blue-bright);display:block;line-height:1.15;margin-bottom:4px}
 
-/* Frentes de trabalho (6 cards com cores individuais) */
+/* Frentes de trabalho (6 cards com ícones mecânicos animados) */
 .frentes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
 .frente-card{background:#fafcff;border:1px solid var(--line);border-radius:10px;padding:18px;transition:transform .15s,box-shadow .15s}
 .frente-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,35,66,.07)}
 .frente-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.frente-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.frente-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;transition:transform .2s}
+.frente-card:hover .frente-icon{transform:scale(1.08)}
+.frente-card:hover .icon-spin svg{animation:gearTurn 2.2s linear infinite}
+.frente-card:hover .icon-bounce svg{animation:springHop .45s ease-in-out infinite alternate}
+.frente-card:hover .icon-pulse svg{animation:voltPulse .5s ease-in-out infinite alternate}
+@keyframes gearTurn{to{transform:rotate(360deg)}}
+@keyframes springHop{0%{transform:translateY(0)}100%{transform:translateY(-3.5px)}}
+@keyframes voltPulse{0%{transform:scale(1)}100%{transform:scale(1.2)}}
 .ic-blue{background:#dbeafe;color:#1d4ed8}
 .ic-amber{background:#fef3c7;color:#b45309}
 .ic-teal{background:#ccfbf1;color:#0f766e}
@@ -251,7 +293,7 @@ footer a{color:#ffd984}
 .skip:focus{left:10px;top:10px;background:white;padding:10px;z-index:200}
 
 @media print{
-  .nav,.notice,.skip,.extensao-nav,.hero-actions,.lightbox,.baja-track,.baja-track-inline,.baja-track-footer,.junino-confetti{display:none!important}
+  .nav,.notice,.skip,.extensao-nav,.hero-actions,.lightbox,.baja-track,.baja-track-inline,.baja-track-footer,.junino-confetti,.weld-spark,.start-lights,.checkered-flag{display:none!important}
   body{background:white}
   .hero,.institution,footer{background:white;color:black;border:0}
   section{break-inside:auto;border:0;padding:12px 0;box-shadow:none}
@@ -276,9 +318,9 @@ footer a{color:#ffd984}
     </div>
   </div>
 
-  <!-- Animação 01: Bajinha acelerando na base do Hero -->
+  <!-- Animação 01: Bajinha acelerando na base do Hero (clique para dar Turbo!) -->
   <div class="baja-track" aria-hidden="true">
-    <div class="baja-runner" title="Baja IFSPeed na pista!">
+    <div class="baja-runner" data-default-label="VRUM!" data-turbo-label="TURBO! VRUM!" title="Clique no Bajinha para dar Turbo!">
       <div class="baja-dust"><span></span><span></span><span></span></div>
       <svg class="baja-car" width="84" height="40" viewBox="0 0 84 40" fill="none">
         <path d="M16 24 L24 10 L46 10 L58 18 L68 20 L68 26 L16 26 Z" fill="#2563eb" stroke="#ffd984" stroke-width="2" stroke-linejoin="round"/>
@@ -340,7 +382,7 @@ footer a{color:#ffd984}
   <div class="frentes-grid">
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon ic-blue" aria-hidden="true">
+        <div class="frente-icon ic-blue icon-bounce" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
         <h4>Gestão e Administrativo</h4>
@@ -350,7 +392,7 @@ footer a{color:#ffd984}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon ic-amber" aria-hidden="true">
+        <div class="frente-icon ic-amber icon-bounce" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <h4>Estrutura e Ergonomia</h4>
@@ -360,7 +402,7 @@ footer a{color:#ffd984}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon ic-teal" aria-hidden="true">
+        <div class="frente-icon ic-teal icon-spin" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </div>
         <h4>Suspensão e Direção</h4>
@@ -370,7 +412,7 @@ footer a{color:#ffd984}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon ic-purple" aria-hidden="true">
+        <div class="frente-icon ic-purple icon-pulse" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
         <h4>Powertrain (Transmissão)</h4>
@@ -380,7 +422,7 @@ footer a{color:#ffd984}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon ic-rose" aria-hidden="true">
+        <div class="frente-icon ic-rose icon-spin" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
         </div>
         <h4>Freios</h4>
@@ -390,7 +432,7 @@ footer a{color:#ffd984}
 
     <div class="frente-card">
       <div class="frente-top">
-        <div class="frente-icon ic-sky" aria-hidden="true">
+        <div class="frente-icon ic-sky icon-pulse" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
         <h4>Elétrica e Eletrônica</h4>
@@ -547,7 +589,7 @@ footer a{color:#ffd984}
     <p>Para estruturar o banco de dados audiovisual de segurança e operação do laboratório de mecânica, foram mapeados <strong>11 grupos de máquinas e ferramentas</strong>, classificados por prioridade, dificuldade de gravação e nível de autorização exigido para manuseio (com <strong>8 roteiros já redigidos</strong> na pasta <code class="file-code">Roteiros</code>):</p>
 
     <div class="table-wrap">
-      <table>
+      <table class="lab-table">
         <thead>
           <tr>
             <th scope="col">Cód.</th>
@@ -559,7 +601,7 @@ footer a{color:#ffd984}
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr class="spark-row">
             <td><strong>001</strong></td>
             <td>Lixadeira</td>
             <td><span class="pill prio-1">1 · Alta</span></td>
@@ -567,7 +609,7 @@ footer a{color:#ffd984}
             <td>Y (Média)</td>
             <td><span class="pill st-ok">Roteiro pronto</span> <code class="file-code">BAJA_LAB_2026_001_LIXADEIRA</code></td>
           </tr>
-          <tr>
+          <tr class="spark-row">
             <td><strong>005</strong></td>
             <td>Torno Mecânico Convencional</td>
             <td><span class="pill prio-1">1 · Alta</span></td>
@@ -575,7 +617,7 @@ footer a{color:#ffd984}
             <td>Y (Média)</td>
             <td><span class="pill st-ok">Roteiro pronto</span> <code class="file-code">BAJA_LAB_2026_005_TORNO_CONVENCIONAL</code></td>
           </tr>
-          <tr>
+          <tr class="spark-row">
             <td><strong>004</strong></td>
             <td>Serra Fita</td>
             <td><span class="pill prio-1">1 · Alta</span></td>
@@ -583,7 +625,7 @@ footer a{color:#ffd984}
             <td>X (Baixa)</td>
             <td><span class="pill st-ok">Roteiro pronto</span> <code class="file-code">BAJA_LAB_2026_004_SERRA_FITA</code></td>
           </tr>
-          <tr>
+          <tr class="spark-row">
             <td>—</td>
             <td>Fresa</td>
             <td><span class="pill prio-1">1 · Alta</span></td>
@@ -591,7 +633,7 @@ footer a{color:#ffd984}
             <td>Y (Média)</td>
             <td><span class="pill st-plan">Planejado</span></td>
           </tr>
-          <tr>
+          <tr class="spark-row">
             <td>—</td>
             <td>Solda MIG</td>
             <td><span class="pill prio-1">1 · Alta</span></td>
@@ -682,16 +724,24 @@ footer a{color:#ffd984}
   <article class="extensao-card" id="extensao-rolima">
     <div class="extensao-header">
       <span class="extensao-badge">Atividade 01 · Competição e Integração</span>
-      <h3>Competição de Rolimã</h3>
+      <h3>
+        Competição de Rolimã
+        <span class="start-lights" id="rolima-lights" role="button" tabindex="0" title="Clique para acionar o semáforo de largada!" aria-label="Semáforo de largada da competição de rolimã">
+          <span class="bulb red"></span>
+          <span class="bulb yellow"></span>
+          <span class="bulb green on"></span>
+          <span class="start-lights-label">Largada</span>
+        </span>
+      </h3>
       <p><strong>Edição de referência:</strong> 3ª Competição de Rolimã - 2026 &nbsp;|&nbsp; <strong>Local:</strong> IFSP Câmpus Hortolândia</p>
     </div>
     <h4>Objetivo e público participante</h4>
     <p>Realizada com o objetivo de promover <strong>integração, diversão e trabalho em equipe</strong> por meio de uma atividade prática e competitiva. Embora o foco principal tenha sido os alunos do 1º ano do IFSP Hortolândia, a edição contou também com a participação de <strong>duas escolas estaduais parceiras</strong> por meio do programa <strong>Ciência Cidadã</strong>, ampliando o alcance comunitário do evento.</p>
-    <div class="grid">
-      <div class="card"><span class="metric">18</span>Equipes participantes</div>
-      <div class="card"><span class="metric">20</span>Equipes inscritas</div>
-      <div class="card"><span class="metric">2</span>Escolas estaduais parceiras (Ciência Cidadã)</div>
-      <div class="card"><span class="metric">6</span>Organizadores (2 professores e 4 alunos)</div>
+    <div class="grid" id="rolima-metrics">
+      <div class="card"><span class="metric" data-target="18">18</span>Equipes participantes</div>
+      <div class="card"><span class="metric" data-target="20">20</span>Equipes inscritas</div>
+      <div class="card"><span class="metric" data-target="2">2</span>Escolas estaduais parceiras (Ciência Cidadã)</div>
+      <div class="card"><span class="metric" data-target="6">6</span>Organizadores (2 professores e 4 alunos)</div>
     </div>
     <h4>Regulamento, regras e vistoria de segurança</h4>
     <p>Inspirada na dinâmica das competições da SAE Brasil, a corrida conta com um <strong>regulamento próprio e regras de segurança</strong> que definem as dimensões máximas permitidas, os materiais aceitos na construção, os itens obrigatórios de proteção (como freios funcionais, ausência de pontas cortantes e uso de equipamentos de segurança pelos pilotos) e a conduta nas baterias. Antes de irem para a pista, todos os carrinhos passam por uma <strong>vistoria técnica</strong> orientada por um checklist padronizado, garantindo que estejam seguros e em conformidade com as normas do evento.</p>
@@ -711,7 +761,7 @@ footer a{color:#ffd984}
 
     <!-- Animação 02: Carrinho de Rolimã na pista de extensão -->
     <div class="baja-track-inline" aria-hidden="true">
-      <div class="baja-runner inline-speed" title="Carrinho de Rolimã na pista!">
+      <div class="baja-runner inline-speed" data-default-label="ZUUUM!" data-turbo-label="VELOZ! ZUUUM!" title="Clique no carrinho de rolimã!">
         <div class="baja-dust dark-dust"><span></span><span></span><span></span></div>
         <svg class="baja-car" width="76" height="36" viewBox="0 0 76 36" fill="none">
           <path d="M10 23 L62 23 L68 20 L68 25 L10 25 Z" fill="#d97706" stroke="#0d2342" stroke-width="1.5" stroke-linejoin="round"/>
@@ -902,7 +952,7 @@ footer a{color:#ffd984}
 <footer>
   <!-- Animação 03: Bajinha encerrando a página no rodapé -->
   <div class="baja-track-footer" aria-hidden="true">
-    <div class="baja-runner footer-speed" title="Baja IFSPeed · IFSP Câmpus Hortolândia">
+    <div class="baja-runner footer-speed" data-default-label="IFSPeed!" data-turbo-label="ACELERA!" title="Clique no Bajinha!">
       <div class="baja-dust"><span></span><span></span><span></span></div>
       <svg class="baja-car" width="84" height="40" viewBox="0 0 84 40" fill="none">
         <path d="M16 24 L24 10 L46 10 L58 18 L68 20 L68 26 L16 26 Z" fill="#2563eb" stroke="#ffd984" stroke-width="2" stroke-linejoin="round"/>
@@ -931,7 +981,17 @@ footer a{color:#ffd984}
     <strong>Projeto Baja IFSPeed</strong><br>
     IFSP · Câmpus Hortolândia · Engenharia de Controle e Automação<br>
     Instagram oficial: <a href="https://www.instagram.com/ifspeed_htobaja/" target="_blank" rel="noopener noreferrer">@ifspeed_htobaja</a> · Site do câmpus: <a href="https://hto.ifsp.edu.br/" target="_blank" rel="noopener noreferrer">hto.ifsp.edu.br</a> · Última atualização: dezembro de 2026<br>
-    <a href="#inicio">Voltar ao início</a>
+    <a class="back-top-link" href="#inicio">
+      <svg class="checkered-flag" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" fill="rgba(255,217,132,.25)"/>
+        <line x1="4" y1="22" x2="4" y2="15"/>
+        <rect x="7" y="5" width="3" height="3" fill="currentColor" stroke="none"/>
+        <rect x="13" y="5" width="3" height="3" fill="currentColor" stroke="none"/>
+        <rect x="10" y="8" width="3" height="3" fill="currentColor" stroke="none"/>
+        <rect x="16" y="8" width="3" height="3" fill="currentColor" stroke="none"/>
+      </svg>
+      Voltar ao início
+    </a>
   </div>
 </footer>
 
@@ -946,6 +1006,7 @@ footer a{color:#ffd984}
 
 <script>
 (function(){
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lb = document.getElementById('lightbox');
   const media = document.getElementById('lightbox-media');
   const cap = document.getElementById('lightbox-caption');
@@ -988,12 +1049,33 @@ footer a{color:#ffd984}
     });
   });
 
-  /* Chuva de confetes e bandeirinhas juninas ao passar o mouse nas fotos do Bajunino */
+  /* 1. Easter Egg: clicar no Bajinha ou no Rolimã dá um pulo Turbo */
+  document.querySelectorAll('.baja-runner').forEach(runner => {
+    runner.addEventListener('click', () => {
+      if(reducedMotion) return;
+      const badge = runner.querySelector('.baja-vrum');
+      runner.classList.remove('turbo');
+      void runner.offsetWidth;
+      runner.classList.add('turbo');
+      if(badge && runner.dataset.turboLabel){
+        badge.textContent = runner.dataset.turboLabel;
+      }
+      clearTimeout(runner._turboTimer);
+      runner._turboTimer = setTimeout(() => {
+        runner.classList.remove('turbo');
+        if(badge && runner.dataset.defaultLabel){
+          badge.textContent = runner.dataset.defaultLabel;
+        }
+      }, 950);
+    });
+  });
+
+  /* 2. Chuva de confetes e bandeirinhas juninas nas fotos do Bajunino */
   const confettiColors = ['#e9ad35','#2563eb','#d97706','#10b981','#ef4444','#f59e0b'];
   const confettiShapes = ['flag','dot','strip'];
 
   function burstJuninoConfetti(fig){
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(reducedMotion) return;
     const rect = fig.getBoundingClientRect();
     for(let i = 0; i < 18; i++){
       const piece = document.createElement('span');
@@ -1020,6 +1102,92 @@ footer a{color:#ffd984}
       setTimeout(() => { cooldown = false; }, 550);
     });
   });
+
+  /* 3. Faíscas de solda/esmeril nas linhas de Prioridade 1 da tabela do laboratório */
+  const sparkColors = ['#fbbf24','#f59e0b','#ea580c','#fef08a'];
+  document.querySelectorAll('.lab-table tbody tr.spark-row').forEach(row => {
+    let lastSpark = 0;
+    row.addEventListener('mousemove', e => {
+      if(reducedMotion) return;
+      const now = Date.now();
+      if(now - lastSpark < 85) return;
+      lastSpark = now;
+      for(let i = 0; i < 3; i++){
+        const spark = document.createElement('span');
+        spark.className = 'weld-spark';
+        spark.style.backgroundColor = sparkColors[i % sparkColors.length];
+        spark.style.left = (e.clientX + (Math.random() - 0.5) * 16) + 'px';
+        spark.style.top = (e.clientY + (Math.random() - 0.5) * 10) + 'px';
+        spark.style.setProperty('--sx', ((Math.random() - 0.5) * 44) + 'px');
+        spark.style.setProperty('--sy', (14 + Math.random() * 28) + 'px');
+        spark.style.setProperty('--sdur', (420 + Math.random() * 260) + 'ms');
+        document.body.appendChild(spark);
+        spark.addEventListener('animationend', () => spark.remove());
+      }
+    });
+  });
+
+  /* 4. Semáforo de largada + Contagem animada nos números do Rolimã */
+  const lights = document.getElementById('rolima-lights');
+  function triggerStartLights(){
+    if(!lights) return;
+    const red = lights.querySelector('.red');
+    const yellow = lights.querySelector('.yellow');
+    const green = lights.querySelector('.green');
+    const label = lights.querySelector('.start-lights-label');
+    red.classList.add('on');
+    yellow.classList.remove('on');
+    green.classList.remove('on');
+    if(label) label.textContent = 'Atenção...';
+    setTimeout(() => {
+      yellow.classList.add('on');
+      if(label) label.textContent = 'Preparar...';
+    }, 550);
+    setTimeout(() => {
+      red.classList.remove('on');
+      yellow.classList.remove('on');
+      green.classList.add('on');
+      if(label) label.textContent = 'Vai!';
+    }, 1150);
+    setTimeout(() => {
+      if(label) label.textContent = 'Largada';
+    }, 2600);
+  }
+
+  if(lights){
+    lights.addEventListener('click', triggerStartLights);
+    lights.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        triggerStartLights();
+      }
+    });
+  }
+
+  const metricsBox = document.getElementById('rolima-metrics');
+  if(metricsBox && !reducedMotion){
+    let animated = false;
+    const observer = new IntersectionObserver(entries => {
+      if(entries[0].isIntersecting && !animated){
+        animated = true;
+        triggerStartLights();
+        metricsBox.querySelectorAll('.metric[data-target]').forEach(el => {
+          const target = parseInt(el.dataset.target, 10);
+          const duration = 900;
+          const start = performance.now();
+          function step(now){
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(eased * target);
+            if(progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(metricsBox);
+  }
 
   closeBtn.addEventListener('click', closeLightbox);
   lb.addEventListener('click', e => { if(e.target === lb) closeLightbox(); });
