@@ -29,7 +29,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
 /* Barra institucional e Hero */
 .institution{background:var(--dark);color:white;padding:12px 0;font-size:.85rem;letter-spacing:.04em}
-.hero{background:linear-gradient(135deg,#091930 0%,#163a6b 55%,#1e56a0 100%);color:white;padding:54px 0 48px;border-bottom:4px solid var(--accent)}
+.hero{background:linear-gradient(135deg,#091930 0%,#163a6b 55%,#1e56a0 100%);color:white;padding:54px 0 12px;border-bottom:4px solid var(--accent);position:relative;overflow:hidden}
 .hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:10px 0 14px}
 .hero p{max-width:760px;margin-bottom:0;text-align:justify;color:#eef4fc;font-size:1.03rem}
 .tag{display:inline-block;background:rgba(233,173,53,.16);border:1px solid rgba(233,173,53,.45);padding:3px 10px;border-radius:999px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#ffd984}
@@ -41,6 +41,47 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .btn-secondary:hover{background:rgba(255,255,255,.22);color:white}
 .btn-doc{background:var(--blue-bright);color:white;box-shadow:0 2px 8px rgba(37,99,235,.22)}
 .btn-doc:hover{background:var(--dark);color:white;transform:translateY(-1px)}
+
+/* Animações do Bajinha e do Rolimã na pista */
+.baja-track{position:relative;height:46px;margin-top:24px;overflow:hidden;pointer-events:auto}
+.baja-track-inline{position:relative;height:44px;margin:18px 0 8px;overflow:hidden;border-bottom:2px dashed #cbd9ec;background:linear-gradient(to top,rgba(232,239,248,.55),transparent);border-radius:6px 6px 0 0}
+.baja-track-footer{position:relative;height:44px;margin-bottom:14px;overflow:hidden;border-bottom:1px dashed rgba(255,255,255,.22)}
+.baja-runner{position:absolute;bottom:2px;left:-150px;display:flex;align-items:flex-end;gap:4px;animation:bajaDrive 14s linear infinite;cursor:pointer}
+.baja-runner.inline-speed{animation:bajaDriveInline 11s linear infinite}
+.baja-runner.footer-speed{animation:bajaDrive 17s linear infinite}
+.baja-runner:hover .baja-vrum{opacity:1;transform:translateY(-2px) scale(1.06)}
+.baja-car{animation:bajaBounce .36s ease-in-out infinite alternate;transform-origin:center bottom}
+.baja-wheel{transform-box:fill-box;transform-origin:center;animation:bajaSpin .42s linear infinite}
+.baja-dust span{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(238,244,252,.55);margin-right:2px;animation:dustPuff .85s ease-out infinite}
+.baja-dust.dark-dust span{background:rgba(100,116,139,.35)}
+.baja-dust span:nth-child(2){width:10px;height:10px;animation-delay:.22s}
+.baja-dust span:nth-child(3){width:6px;height:6px;animation-delay:.46s}
+.baja-vrum{background:var(--accent);color:var(--dark);font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin-bottom:24px;opacity:.9;transition:opacity .2s,transform .2s;box-shadow:0 2px 6px rgba(0,0,0,.22);white-space:nowrap}
+.baja-vrum.vrum-blue{background:var(--blue-bright);color:#fff}
+
+@keyframes bajaDrive{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(calc(100vw + 280px))}
+}
+@keyframes bajaDriveInline{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(1220px)}
+}
+@keyframes bajaBounce{
+  0%{transform:translateY(0) rotate(0deg)}
+  100%{transform:translateY(-2.5px) rotate(-1.2deg)}
+}
+@keyframes bajaSpin{
+  to{transform:rotate(360deg)}
+}
+@keyframes dustPuff{
+  0%{opacity:.78;transform:translate(4px,0) scale(.5)}
+  100%{opacity:0;transform:translate(-18px,-10px) scale(1.5)}
+}
+@media (prefers-reduced-motion:reduce){
+  .baja-runner,.baja-car,.baja-wheel,.baja-dust span{animation:none!important}
+  .baja-runner{left:14px}
+}
 
 /* Menu fixo */
 .nav{background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(13,35,66,.06)}
@@ -189,13 +230,13 @@ th{background:var(--light);color:var(--dark)}
 @media (max-width:680px){.materiais-grid{grid-template-columns:1fr}.qr-box{max-width:none}}
 
 /* Rodapé e utilitários */
-footer{background:var(--dark);color:white;padding:28px 0;font-size:.9rem;border-top:4px solid var(--accent)}
+footer{background:var(--dark);color:white;padding:16px 0 28px;font-size:.9rem;border-top:4px solid var(--accent);overflow:hidden}
 footer a{color:#ffd984}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:10px;top:10px;background:white;padding:10px;z-index:200}
 
 @media print{
-  .nav,.notice,.skip,.extensao-nav,.hero-actions,.lightbox{display:none!important}
+  .nav,.notice,.skip,.extensao-nav,.hero-actions,.lightbox,.baja-track,.baja-track-inline,.baja-track-footer{display:none!important}
   body{background:white}
   .hero,.institution,footer{background:white;color:black;border:0}
   section{break-inside:auto;border:0;padding:12px 0;box-shadow:none}
@@ -217,6 +258,33 @@ footer a{color:#ffd984}
       <a class="btn btn-primary" href="#edicao-2026-2">Ver Edição 2026/2</a>
       <a class="btn btn-secondary" href="#extensao">Explorar Ações de Extensão</a>
       <a class="btn btn-secondary" href="https://www.instagram.com/ifspeed_htobaja/" target="_blank" rel="noopener noreferrer">Instagram @ifspeed_htobaja</a>
+    </div>
+  </div>
+
+  <!-- Animação 01: Bajinha acelerando na base do Hero -->
+  <div class="baja-track" aria-hidden="true">
+    <div class="baja-runner" title="Baja IFSPeed na pista!">
+      <div class="baja-dust"><span></span><span></span><span></span></div>
+      <svg class="baja-car" width="84" height="40" viewBox="0 0 84 40" fill="none">
+        <path d="M16 24 L24 10 L46 10 L58 18 L68 20 L68 26 L16 26 Z" fill="#2563eb" stroke="#ffd984" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 10 L32 25 M46 10 L42 25 M34 10 L34 25" stroke="#ffd984" stroke-width="1.6"/>
+        <path d="M56 18 L72 21 L70 26 L56 26 Z" fill="#e9ad35"/>
+        <circle cx="38" cy="15" r="4" fill="#ffffff"/>
+        <path d="M39 14 H42" stroke="#0d2342" stroke-width="1.8" stroke-linecap="round"/>
+        <g class="baja-wheel">
+          <circle cx="23" cy="29" r="8.5" fill="#0d2342" stroke="#eef4fc" stroke-width="2"/>
+          <circle cx="23" cy="29" r="3" fill="#e9ad35"/>
+          <line x1="23" y1="21" x2="23" y2="37" stroke="#eef4fc" stroke-width="1.2"/>
+          <line x1="15" y1="29" x2="31" y2="29" stroke="#eef4fc" stroke-width="1.2"/>
+        </g>
+        <g class="baja-wheel">
+          <circle cx="62" cy="29" r="8" fill="#0d2342" stroke="#eef4fc" stroke-width="2"/>
+          <circle cx="62" cy="29" r="3" fill="#e9ad35"/>
+          <line x1="62" y1="21.5" x2="62" y2="36.5" stroke="#eef4fc" stroke-width="1.2"/>
+          <line x1="54.5" y1="29" x2="69.5" y2="29" stroke="#eef4fc" stroke-width="1.2"/>
+        </g>
+      </svg>
+      <span class="baja-vrum">VRUM!</span>
     </div>
   </div>
 </header>
@@ -577,6 +645,12 @@ footer a{color:#ffd984}
     <div class="callout">
       <p>A permanência de apenas 2 integrantes exigiu priorizar a <strong>governança, a documentação e o planejamento de longo prazo (2027–2031)</strong> em vez de avançar diretamente na manufatura pesada do protótipo. Os feedbacks recebidos no ICTS em Piracicaba (2025) e a experiência de reestruturação em 2026 mostraram que a continuidade do Baja IFSPeed depende de transferência de conhecimento estruturada. Para a próxima edição, recomenda-se aprovar os 8 roteiros já escritos, concluir as gravações em vídeo (começando pelos itens de Prioridade 1) e realizar processo seletivo utilizando o novo kit de onboarding.</p>
     </div>
+    <p>
+      <a class="btn btn-doc" href="relatorios/relatorio-geral-2026.pdf" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Abrir Relatório Completo e Melhorias (PDF)
+      </a>
+    </p>
   </article>
 </section>
 
@@ -619,6 +693,34 @@ footer a{color:#ffd984}
       <li><strong>Sistema de largada e segurança:</strong> Buzina a gás para sinal sonoro claro nas largadas e pneus obtidos por doação de borracharia local para delimitação e proteção do circuito.</li>
       <li><strong>Hidratação e brindes:</strong> Disponibilização de 36 litros de água (6 galões de 6 L) e pacotes de Fini de 15 g com mensagem de agradecimento aos participantes.</li>
     </ul>
+
+    <!-- Animação 02: Carrinho de Rolimã na pista de extensão -->
+    <div class="baja-track-inline" aria-hidden="true">
+      <div class="baja-runner inline-speed" title="Carrinho de Rolimã na pista!">
+        <div class="baja-dust dark-dust"><span></span><span></span><span></span></div>
+        <svg class="baja-car" width="76" height="36" viewBox="0 0 76 36" fill="none">
+          <!-- Prancha de madeira do rolimã -->
+          <path d="M10 23 L62 23 L68 20 L68 25 L10 25 Z" fill="#d97706" stroke="#0d2342" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Encosto -->
+          <path d="M16 23 L13 12 L18 12 L20 23 Z" fill="#b45309" stroke="#0d2342" stroke-width="1.4"/>
+          <!-- Piloto de capacete -->
+          <circle cx="29" cy="11" r="4.5" fill="#2563eb" stroke="#0d2342" stroke-width="1.4"/>
+          <path d="M30 10 H33.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M26 16 L36 22" stroke="#163a6b" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Rolamentos -->
+          <g class="baja-wheel">
+            <circle cx="19" cy="28" r="5" fill="#475569" stroke="#0d2342" stroke-width="1.6"/>
+            <circle cx="19" cy="28" r="1.8" fill="#e9ad35"/>
+          </g>
+          <g class="baja-wheel">
+            <circle cx="57" cy="28" r="5" fill="#475569" stroke="#0d2342" stroke-width="1.6"/>
+            <circle cx="57" cy="28" r="1.8" fill="#e9ad35"/>
+          </g>
+        </svg>
+        <span class="baja-vrum vrum-blue">ZUUUM!</span>
+      </div>
+    </div>
+
     <h4>Custos registrados do evento (2026)</h4>
     <div class="table-wrap">
       <table>
@@ -784,6 +886,33 @@ footer a{color:#ffd984}
 </main>
 
 <footer>
+  <!-- Animação 03: Bajinha encerrando a página no rodapé -->
+  <div class="baja-track-footer" aria-hidden="true">
+    <div class="baja-runner footer-speed" title="Baja IFSPeed · IFSP Câmpus Hortolândia">
+      <div class="baja-dust"><span></span><span></span><span></span></div>
+      <svg class="baja-car" width="84" height="40" viewBox="0 0 84 40" fill="none">
+        <path d="M16 24 L24 10 L46 10 L58 18 L68 20 L68 26 L16 26 Z" fill="#2563eb" stroke="#ffd984" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 10 L32 25 M46 10 L42 25 M34 10 L34 25" stroke="#ffd984" stroke-width="1.6"/>
+        <path d="M56 18 L72 21 L70 26 L56 26 Z" fill="#e9ad35"/>
+        <circle cx="38" cy="15" r="4" fill="#ffffff"/>
+        <path d="M39 14 H42" stroke="#0d2342" stroke-width="1.8" stroke-linecap="round"/>
+        <g class="baja-wheel">
+          <circle cx="23" cy="29" r="8.5" fill="#0d2342" stroke="#eef4fc" stroke-width="2"/>
+          <circle cx="23" cy="29" r="3" fill="#e9ad35"/>
+          <line x1="23" y1="21" x2="23" y2="37" stroke="#eef4fc" stroke-width="1.2"/>
+          <line x1="15" y1="29" x2="31" y2="29" stroke="#eef4fc" stroke-width="1.2"/>
+        </g>
+        <g class="baja-wheel">
+          <circle cx="62" cy="29" r="8" fill="#0d2342" stroke="#eef4fc" stroke-width="2"/>
+          <circle cx="62" cy="29" r="3" fill="#e9ad35"/>
+          <line x1="62" y1="21.5" x2="62" y2="36.5" stroke="#eef4fc" stroke-width="1.2"/>
+          <line x1="54.5" y1="29" x2="69.5" y2="29" stroke="#eef4fc" stroke-width="1.2"/>
+        </g>
+      </svg>
+      <span class="baja-vrum">IFSPeed!</span>
+    </div>
+  </div>
+
   <div class="wrap">
     <strong>Projeto Baja IFSPeed</strong><br>
     IFSP · Câmpus Hortolândia · Engenharia de Controle e Automação<br>
